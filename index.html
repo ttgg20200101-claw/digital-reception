@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>永安城 · 数字接待</title>
+<style>
+  :root {
+    --paper: #f5f0e6;
+    --ink: #2a2520;
+    --soft: #6d6357;
+    --line: #d9ccb4;
+    --gold: #8c6a2f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.75 "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  .page {
+    /* 让对话窗口、标题和提问提示在一屏内都看得到；152px 是右侧选择栏 */
+    width: min(1240px, 100vw - 48px, (100vh - 330px) * 16 / 9 + 152px);
+    min-width: min(720px, 100vw - 40px);
+    margin: 0 auto;
+    padding: 32px 0 28px;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font: 600 34px/1.2 "Songti SC", "Noto Serif SC", "SimSun", serif;
+    letter-spacing: .12em;
+  }
+  header p { color: var(--soft); }
+  .talk { display: grid; grid-template-columns: 1fr 132px; gap: 20px; align-items: stretch; }
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #e9e0cf;
+  }
+  .pick { display: flex; flex-direction: column; gap: 10px; min-height: 0; height: 0; min-height: 100%; }
+  .pick button {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    background: none;
+    cursor: pointer;
+  }
+  .pick img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .pick button[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+  .pick button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .ask { margin-top: 24px; }
+  h2 { font-size: 15px; font-weight: 600; color: var(--gold); }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 36px;
+    padding: 0;
+    margin-top: 4px;
+    list-style: none;
+    font-size: 18px;
+  }
+  footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--soft);
+  }
+  @media (max-width: 700px) {
+    .page { width: calc(100vw - 32px); min-width: 0; padding-top: 24px; }
+    header { display: block; margin-bottom: 16px; }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    header p { font-size: 15px; }
+    .talk { grid-template-columns: 1fr; gap: 12px; }
+    .pick { flex-direction: row; gap: 8px; height: auto; min-height: 0; }
+    .pick button { aspect-ratio: 1; }
+    ul { display: block; font-size: 17px; line-height: 2; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <h1>永安城</h1>
+    <p>选一位数字人，点 Chat now，允许麦克风就能说话</p>
+  </header>
+
+  <div class="talk">
+    <iframe id="stage" allow="microphone" title="永安城数字接待顾问对话窗口"
+      src="https://embed.liveavatar.com/v1/88ef17df-93a6-44a9-837e-1bdce8f44bf6?orientation=horizontal"></iframe>
+
+    <!-- data-id 是 LiveAvatar 嵌入地址里的编号；换成拍档的形象时，加一个按钮即可 -->
+    <div class="pick" role="group" aria-label="选择数字人">
+      <button type="button" aria-pressed="true" data-id="88ef17df-93a6-44a9-837e-1bdce8f44bf6"><img src="img/emily.jpg" alt="Emily"></button>
+      <button type="button" aria-pressed="false" data-id="8adc8eda-eea9-470a-bbbe-c82126224b87"><img src="img/claire.jpg" alt="Claire"></button>
+      <button type="button" aria-pressed="false" data-id="69037daa-e397-4165-b84f-ab6f5fd5343b"><img src="img/daniel.jpg" alt="Daniel"></button>
+      <button type="button" aria-pressed="false" data-id="b680f0ef-71a7-4049-a101-262f02d7f434"><img src="img/lucy.jpg" alt="Lucy"></button>
+      <button type="button" aria-pressed="false" data-id="dc1a4e0d-9bc9-4f82-bfb0-4ddbbda7688f"><img src="img/andrew.jpg" alt="Andrew"></button>
+    </div>
+  </div>
+
+  <section class="ask">
+    <h2>可以这样问</h2>
+    <ul>
+      <li>生前建档要做什么？</li>
+      <li>父亲已经过世了，还能做吗？</li>
+      <li>做出来的数字人会说些什么？</li>
+    </ul>
+  </section>
+
+  <footer>这里的接待顾问都是 AI 模拟的数字人，回答可能有误，请以永安城工作人员的说明为准。每次最长 2 分钟，中途换人会结束当前对话。</footer>
+</main>
+<script>
+  const stage = document.getElementById('stage');
+  const buttons = [...document.querySelectorAll('.pick button')];
+  for (const b of buttons) b.onclick = () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    for (const x of buttons) x.setAttribute('aria-pressed', x === b);
+    stage.src = `https://embed.liveavatar.com/v1/${b.dataset.id}?orientation=horizontal`;
+  };
+</script>
+</body>
+</html>
